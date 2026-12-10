@@ -56,6 +56,33 @@
       } catch (x) { /* private browsing: not kept */ }
     });
   }
+  // Install app (the button on My Trainings asks this page, which holds the browser's install prompt) and "already installed"
+  var PROMPT = null, IKEY = "coaMyTrainingsInstalled";
+  function setI(v) { try { if (v) localStorage.setItem(IKEY, "1"); else localStorage.removeItem(IKEY); } catch (e) { /* not kept */ } }
+  function getI() { try { return localStorage.getItem(IKEY) === "1"; } catch (e) { return false; } }
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); PROMPT = e; setI(false); });   // offered = not installed
+  window.addEventListener("appinstalled", function () { PROMPT = null; setI(true); });
+  function standalone() { try { return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true; } catch (e) { return false; } }
+  function installAsk(reply) {
+    if (standalone()) return reply({ state: "app" });
+    if (PROMPT) {
+      var p = PROMPT; PROMPT = null;
+      p.prompt();
+      return p.userChoice.then(function (c) { if (c && c.outcome === "accepted") setI(true); reply({ state: c && c.outcome === "accepted" ? "accepted" : "dismissed" }); }, function () { reply({ state: "manual" }); });
+    }
+    var chromish = /Chrome\/|Edg\//.test(navigator.userAgent || "") && !/iPhone|iPad|iPod/.test(navigator.userAgent || "");
+    var check = navigator.getInstalledRelatedApps ? navigator.getInstalledRelatedApps().catch(function () { return []; }) : Promise.resolve([]);
+    check.then(function (list) {
+      if ((list && list.length) || getI()) return reply({ state: "installed", sure: true });
+      // Chrome and Edge offer the install only while it is not installed: no offer here means it is installed (or not offered yet)
+      reply({ state: chromish ? "installed" : "manual", sure: false });
+    });
+  }
+  window.addEventListener("message", function (e) {
+    var d = e.data || {};
+    if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent|google)\.com$/.test(e.origin) || d.coaMyTrainings !== "install" || !e.source) return;
+    installAsk(function (r) { r.coaMyTrainingsApp = 1; try { e.source.postMessage(r, e.origin); } catch (x) { /* the page closed */ } });
+  });
   if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js"); } catch (e) { /* the page still works, only not installable */ } }
 </script>
 <noscript><div class="box"><a href="https://script.google.com/macros/s/AKfycbzJByT0ttJzjK8hHv5CpuaM3G8HZodV7NE7M4v4NgwbC8zzO8-mgF-mKp6U-nFss333Iw/exec">Open My Trainings</a></div></noscript>
