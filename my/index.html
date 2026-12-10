@@ -41,6 +41,7 @@
     if (location.hash) { try { history.replaceState(null, "", location.pathname); } catch (e) { /* stays in the address */ } }
     var f = document.createElement("iframe");
     f.title = "My Trainings";
+    f.allow = "fullscreen; clipboard-write"; f.allowFullscreen = true;
     // opened as the installed app: the consoles open inside the app too (My Trainings sends them to console/)
     var app = false; try { app = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true; } catch (e) { app = false; }
     f.src = MY_TRAININGS + (app ? "?app=1" : "") + (pass || (tok ? "#s=" + tok : ""));
@@ -83,6 +84,21 @@
     if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent|google)\.com$/.test(e.origin) || d.coaMyTrainings !== "install" || !e.source) return;
     installAsk(function (r) { r.coaMyTrainingsApp = 1; try { e.source.postMessage(r, e.origin); } catch (x) { /* the page closed */ } });
   });
+
+  // Full Screen for the page inside (My Trainings or a console): it asks, this page goes full screen, and tells it when that changes
+  var FS_ASK = null;
+  function fsTell() { if (!FS_ASK) return; try { FS_ASK.w.postMessage({ coaFsState: (document.fullscreenElement || document.webkitFullscreenElement) ? "on" : "off" }, FS_ASK.o); } catch (e) { /* closed */ } }
+  window.addEventListener("message", function (e) {
+    var d = e.data || {};
+    if (d.coaFs !== "toggle" || !e.source || !/^https:\/\/([a-z0-9-]+\.)*(googleusercontent|google)\.com$/.test(e.origin)) return;
+    FS_ASK = { w: e.source, o: e.origin };
+    var doc = document, el = doc.documentElement;
+    if (doc.fullscreenElement || doc.webkitFullscreenElement) { try { (doc.exitFullscreen || doc.webkitExitFullscreen).call(doc); } catch (x) { /* fine */ } return; }
+    var req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!req || !(doc.fullscreenEnabled || doc.webkitFullscreenEnabled)) { try { e.source.postMessage({ coaFsState: "no" }, e.origin); } catch (x) { /* closed */ } return; }
+    try { var p = req.call(el); if (p && p.catch) p.catch(function () { try { e.source.postMessage({ coaFsState: "no" }, e.origin); } catch (x) { /* closed */ } }); } catch (x) { try { e.source.postMessage({ coaFsState: "no" }, e.origin); } catch (y) { /* closed */ } }
+  });
+  document.addEventListener("fullscreenchange", fsTell); document.addEventListener("webkitfullscreenchange", fsTell);
   if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js"); } catch (e) { /* the page still works, only not installable */ } }
 </script>
 <noscript><div class="box"><a href="https://script.google.com/macros/s/AKfycbzJByT0ttJzjK8hHv5CpuaM3G8HZodV7NE7M4v4NgwbC8zzO8-mgF-mKp6U-nFss333Iw/exec">Open My Trainings</a></div></noscript>
