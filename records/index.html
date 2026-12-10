@@ -169,6 +169,8 @@
     $("out").onclick = signOut;
   }
   $("helpmail").href = "mailto:" + HELP_EMAIL; $("helpmail").textContent = HELP_EMAIL;
+  // a test link from the master database's menu (Open My Training Records as a Participant): #t=<one-hour sign-in>
+  (function () { var m = /(?:^|[#&])t=([a-f0-9]{40,})/.exec(location.hash); if (m) { TOKEN = m[1]; try { sessionStorage.setItem("coaRecTok", TOKEN); } catch (e) { /* this visit */ } try { history.replaceState(null, "", location.pathname); } catch (e) { /* stays */ } } })();
   if (TOKEN) load();
 </script>
 </body>
