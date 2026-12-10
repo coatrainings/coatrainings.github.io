@@ -3,60 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>COA Trainings</title>
-<!-- INDEX.HTML for the coatrainings.github.io repository: the main page of https://coatrainings.github.io/.
-     Put it in the MAIN folder of that repository (next to the "my", "records" and "qr" folders). Without it, GitHub shows the
-     repository's README instead.
-     On a device where My Trainings was used before (a coordinator's), it goes straight to My Trainings; anyone else chooses:
-     My Trainings (coordinators) or My Training Records (participants). -->
-<script>
-  // a coordinator's device: straight to My Trainings (add ?stay to the address to see this page instead)
-  try { if (!/[?&]stay\b/.test(location.search) && localStorage.getItem("coaMyTrainingsSignIn")) location.replace("/my/"); } catch (e) { /* this page */ }
-</script>
-<style>
-  :root { --teal:#0f766e; --ink:#1f2937; --muted:#64748b; --line:#e2e8f0; }
-  * { box-sizing:border-box; }
-  body { margin:0; min-height:100vh; font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:#eef3f5; display:flex; flex-direction:column; }
-  header { background:linear-gradient(120deg, #1e293b, var(--teal)); color:#fff; padding:34px 20px 70px; text-align:center; }
-  header .org { font-size:12px; letter-spacing:.14em; text-transform:uppercase; opacity:.8; }
-  header h1 { margin:10px 0 6px; font-size:28px; }
-  header p { margin:0; opacity:.85; font-size:15px; }
-  main { width:100%; max-width:820px; margin:-44px auto 0; padding:0 16px 30px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-  @media (max-width:640px) { main { grid-template-columns:1fr; } }
-  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px; box-shadow:0 4px 18px rgba(15,23,42,.07); display:flex; flex-direction:column; }
-  .card h2 { margin:0 0 4px; font-size:18px; } .who { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--teal); margin-bottom:8px; }
-  .card p { margin:0 0 16px; color:var(--muted); font-size:14px; line-height:1.55; flex:1; }
-  .btn { display:block; text-align:center; text-decoration:none; font-weight:700; padding:12px 16px; border-radius:10px; }
-  .main { background:var(--teal); color:#fff; } .main:hover { background:#115e59; }
-  .line { border:1.5px solid var(--teal); color:var(--teal); } .line:hover { background:#f0fdfa; }
-  .ic { width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:#ccfbf1; color:var(--teal); font-size:22px; margin-bottom:12px; }
-  .note { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:12.5px; line-height:1.5; }
-  footer { text-align:center; color:var(--muted); font-size:12px; padding:10px 16px 24px; margin-top:auto; }
-</style>
+<title>My Trainings</title>
+<!-- INDEX.HTML for the coatrainings.github.io repository (put it in the MAIN folder, next to "my", "myrecords" and "qr").
+     https://coatrainings.github.io/ opens My Trainings (the coordinators' page). Participants use
+     https://coatrainings.github.io/myrecords/ (My Training Records). -->
+<script>location.replace("/my/" + location.search + location.hash);</script>
 </head>
-<body>
-  <header>
-    <div class="org">Commission on Audit &bull; Professional Development Office</div>
-    <h1>COA Trainings</h1>
-    <p>Choose where to go</p>
-  </header>
-  <main>
-    <div class="card">
-      <div class="ic">&#9776;</div>
-      <div class="who">For Training Coordinators</div>
-      <h2>My Trainings</h2>
-      <p>The trainings you handle: their consoles, today&rsquo;s tasks, the calendar, pencil bookings and the training fees. Sign in with your email.</p>
-      <a class="btn main" href="/my/">Open My Trainings</a>
-      <div class="note"><b>Looking for the scanner?</b> Each training has its own: open My Trainings and tap the training&rsquo;s <b>Scanner</b> button.</div>
-    </div>
-    <div class="card">
-      <div class="ic">&#127891;</div>
-      <div class="who">For Participants</div>
-      <h2>My Training Records</h2>
-      <p>Every COA training you attended: the dates, your attendance and your certificates. Sign in with the email you used to register.</p>
-      <a class="btn line" href="/records/">Open My Training Records</a>
-    </div>
-  </main>
-  <footer>coatrainings.github.io</footer>
+<body style="font-family:Arial,sans-serif;padding:30px;text-align:center;color:#475569">
+Opening <a href="/my/">My Trainings</a>... &nbsp; Participants: <a href="/myrecords/">My Training Records</a>
 </body>
 </html>
