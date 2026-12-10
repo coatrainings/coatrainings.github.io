@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Trainings</title>
 <!-- the app: installable (Chrome/Edge "Install app"; Android "Install app"; iPhone Share → Add to Home Screen), with the COA seal as its icon -->
-<link rel="manifest" href="manifest.webmanifest">
+<!-- the app (Add to Home screen / Install) is offered on phones and tablets only: the manifest is added there, not on computers -->
+<script>
+  (function () { var h = false; try { h = window.matchMedia("(pointer: coarse)").matches || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || ""); } catch (e) { h = false; }
+    if (h) { var l = document.createElement("link"); l.rel = "manifest"; l.href = "manifest.webmanifest"; document.head.appendChild(l); } })();
+</script>
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
