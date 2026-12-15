@@ -48,7 +48,7 @@
     f.allow = "fullscreen; clipboard-write"; f.allowFullscreen = true;
     // opened as the installed app: the consoles open inside the app too (My Trainings sends them to console/)
     var app = false; try { app = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true; } catch (e) { app = false; }
-    f.src = MY_TRAININGS + (app ? "?app=1" : "") + (pass || (tok ? "#s=" + tok : ""));
+    f.src = MY_TRAININGS + (app ? "?app=1" : "?host=1")   /* host=1: My Trainings knows it sits inside this page (iPhone Safari does not tell it), so Install App gives the steps, not a link back here */ + (pass || (tok ? "#s=" + tok : ""));
     document.body.appendChild(f);
     f.onload = function () { document.getElementById("m").style.display = "none"; };
     // My Trainings tells this page when someone signs in or out
