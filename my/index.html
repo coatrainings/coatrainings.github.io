@@ -29,7 +29,7 @@
 <body>
 <div class="box" id="m">Opening My Trainings...</div>
 <script>
-  var MY_TRAININGS = "https://script.google.com/macros/s/AKfycbzJByT0ttJzjK8hHv5CpuaM3G8HZodV7NE7M4v4NgwbC8zzO8-mgF-mKp6U-nFss333Iw/exec";
+  var MY_TRAININGS = "https://script.google.com/macros/s/AKfycbwR8w43P7iFoFNN-aUeaNAY9Fa4b3jBXmTVp5sf9oB1cuFJbvtH25BvlORBWVMgqroA/exec";
   var KEY = "coaMyTrainingsSignIn", DAYS = 1;
   var ok = /^https:\/\/script\.google\.com\//.test(MY_TRAININGS);
   function kept() { try { var k = JSON.parse(localStorage.getItem(KEY) || "null"); return k && /^[a-f0-9]{40,}$/.test(k.t) && Date.now() - k.at < DAYS * 86400000 ? k.t : ""; } catch (e) { return ""; } }
@@ -102,6 +102,6 @@
   document.addEventListener("fullscreenchange", fsTell); document.addEventListener("webkitfullscreenchange", fsTell);
   if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js"); } catch (e) { /* the page still works, only not installable */ } }
 </script>
-<noscript><div class="box"><a href="https://script.google.com/macros/s/AKfycbzJByT0ttJzjK8hHv5CpuaM3G8HZodV7NE7M4v4NgwbC8zzO8-mgF-mKp6U-nFss333Iw/exec">Open My Trainings</a></div></noscript>
+<noscript><div class="box"><a href="https://script.google.com/macros/s/AKfycbwR8w43P7iFoFNN-aUeaNAY9Fa4b3jBXmTVp5sf9oB1cuFJbvtH25BvlORBWVMgqroA/exec">Open My Trainings</a></div></noscript>
 </body>
 </html>
