@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><!-- the keyboard of a phone makes the page smaller, never covers it -->
 <title>Coordinator Console</title>
-<!-- MY/CONSOLE/INDEX.HTML (coatrainings.github.io/my/console/): a training's Coordinator Console shown inside the My Trainings app,
+<!-- MY/CONSOLE/INDEX.HTML (<site>/my/console/): a training's Coordinator Console shown inside the My Trainings app,
      so it opens with the app's icon and no address bar. My Trainings sends here as ?u=<the console's link>. Only the links of
      Coordinator Consoles (Apps Script web apps, ?page=console) are opened. "← My Trainings" in the console comes back to the app. -->
 <!-- the app (Add to Home screen / Install) is offered on phones and tablets only: the manifest is added there, not on computers -->
@@ -35,7 +35,7 @@
     if (!ok) { document.getElementById("m").innerHTML = 'This console link is not valid.<br><a href="../">Back to My Trainings</a>'; return; }
     // the one-time sign-in (#sso=...) is passed to the console, then taken out of this page's address
     var base = u.split("#")[0];
-    try { history.replaceState(null, "", location.pathname + "?u=" + encodeURIComponent(base)); } catch (e) { /* stays */ }
+    try { history.replaceState(history.state, "", location.pathname + "?u=" + encodeURIComponent(base)); } catch (e) { /* stays */ }
     var f = document.createElement("iframe");
     f.title = "Coordinator Console";
     f.allow = "camera; clipboard-write; fullscreen"; f.allowFullscreen = true;
@@ -60,5 +60,7 @@
   document.addEventListener("fullscreenchange", fsTell); document.addEventListener("webkitfullscreenchange", fsTell);
   if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("../sw.js", { scope: "../" }); } catch (e) { /* not needed here */ } }
 </script>
+<script src="../bar.js"></script><!-- the installed app without a title bar -->
+<script src="../back.js"></script><!-- the Back button of the phone -->
 </body>
 </html>

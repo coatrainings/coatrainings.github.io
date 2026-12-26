@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>COA Trainings</title>
-<!-- INDEX.HTML for the coatrainings.github.io repository (the main page of https://coatrainings.github.io/).
+<title>Trainings</title>
+<script src="config.js"></script>
+<!-- INDEX.HTML: the main page of the unit's site (GitHub Pages or any static host; the site root).
      Put it in the main folder of that repository, next to the "my" folder (my/index.html opens My Trainings).
-     The scanner stays in its own repository (https://coatrainings.github.io/attendance-scanner/): each training has its own
+     The scanner is published separately (repository attendance-scanner): each training has its own
      scanner link, so it is opened from My Trainings (Scanner button) or from the console's Home page, not from here. -->
 <style>
   :root { --teal:#0f766e; --teal2:#14b8a6; --ink:#1f2937; --muted:#64748b; --line:#e2e8f0; }
@@ -30,7 +31,8 @@
 </head>
 <body>
   <header>
-    <div class="org">Commission on Audit &bull; Professional Development Office</div>
+    <div class="org" id="org"></div>
+    <script>(function () { var S = window.COA_SITE || {}; document.getElementById("org").textContent = [S.agencyName, S.officeName].filter(Boolean).join(" \u2022 "); })();</script>
     <h1>Training Attendance</h1>
     <p>For the training coordinators</p>
   </header>
@@ -39,10 +41,10 @@
       <div class="ic">&#9776;</div>
       <h2>My Trainings</h2>
       <p>All the trainings you handle: open their consoles, see what to do today, the calendar and the training fees. Sign in with your email.</p>
-      <a class="btn main" href="/my/">Open My Trainings</a>
+      <a class="btn main" href="my/">Open My Trainings</a>
       <div class="note"><b>Looking for the scanner?</b> Each training has its own. Open My Trainings and tap the training's <b>Scanner</b> button (or <b>Open the scanner</b> under Today).</div>
     </div>
   </main>
-  <footer>Bookmark this page: coatrainings.github.io</footer>
+  <footer>Bookmark this page.</footer>
 </body>
 </html>
